@@ -1,0 +1,915 @@
+
+
+02/18 - Introducción al testing automático
+	-No son perdida de tiempo. Garantizan calidad, detectan errores pronto, facilitan mantenimiento, aceleran desarrollo en CI y despliegeus seguros.
+	-Nos regalan carro tal cual. Imagina que no ha sido probado ni se sabe si es seguro. Seguramente sospechas que no funcione como esperas.
+	-No vamos a poner familia enr iesgo usando carro sin probarlo. Software idem. Confiamos en que software funcione como esperamos y que haya sido probado.
+	 La forma de hacerlo eficiente es cn pruebas automaticas. Hay 3 tipos de pruebas automaticas. Hay de rendimiento, de estrés...
+	 Sobre todo se verán: uniarias, de integración y E2E.
+	 
+	-Unitarias: Enfocadas a partes atomicas. Es un funcionamiento bien atomico.Por ejemplo como trabaja una funciuon, una clase...
+	-Integracion: como funcionan partes en conjunto.
+	-E2E: probar cómo funciona un flujo de trabajo.
+	
+	-Nosotros nos centramos en pruebas Unitarias.
+	
+	PRUEBAS UNITARIAS
+		-Las pruebas de unas llantas. Sabemos que tiene varias piezas pero vamos a asumir que es 1 sola pieza.
+		-Tenemos que garantizar que si la llanta gira, no se deforma. Que no se va a salir de ring....
+		-Tiene que haber punto de inflexión como saber cuando va a reventar para ver si tenemos que hacer mejora 
+		 o saber si es suficiente fuerte para nuestro caso.
+		-Sn pruebas atomicas y simples y se recomienda no tener dependencia de otros componentes. A veces, es mas facil montar par de componentes
+		 en conjunto porque tienen algun tipo de acoplamiento entre si a realizar mocks o componentes ficiticios.
+		 Pero se peude hacer. Tiene que ser excepcion y no la regla. Deben especialziase en una pieza que probamos particularmente.
+	
+	PRUEBAS DE INTEGRACIÓN
+		-Es como funcionan diferentes partes en conjunto. No deben de ser en su mayoria pruebas de integracion. La mayoria deben ser unitarias.
+		-En el caso de las lllantas, es como si tomasemos las 4 las ponemos en un carro y que llantas aguantan el peso del vehiculo.
+		-Si algo no va OK en las pruebas de integracion, podemos rrechazar esto y hay que hacer modificaciones respectivas.
+	
+	PRUEBAS E2E
+		-Es un flujo aislado de trabajo. Quiero probar cierta funcionalidad en especficio. Que aire acondicionado si enciendo, empeice a funcionar.
+		 Que salga temperatura, que si enciendo luces de atras....
+		-Pruebas flujo especifico y tienen objetivo especifico.
+		-Pruebas de casos improbables. Es asegurarnos de que el usuario: si tiene un formulario, pueda escribir lo que sea y evaluar cualquier
+		 cosa que la persona pueda ingresar y asegurarse que la app no rebienta. Por ejemplo inyeccion de sql, poner scripts....
+		 
+	 CARACTERISTICAS DE CUALQUIER PRUEBAS
+		-Faciles de escribir. 
+		-Faciles de leer
+		-Rapidas
+		-Flexibles
+		
+		-No queremos pruebas de que si se cambia algo empiece a reventarse todo.
+		-Queremos que pruebas tomen poco tiempo. Esto esta ligado al proceso de construccion de nuestra app.
+		-Deben ser faciles de leer porque vamos a llegar prueba, darle mantenimiento y ajustar algo. Tienen que ser faciles de comprender.
+		-Triple AAA: Arrange, Act, Assert.
+		-Arreglar. Es preparar nuestro sujeto de pruebas: importaciones, inicialziaciones...
+		-Act. Ahi vamos a aplicar estimulos: llamamos a metodos, clicks...Vamosa  realizar accion que queremos evaluar despues. Hacer que algo suceda o no.
+		-Asercion. Es determinar qué es lo que etsoy esperando que suceda. Si jugamos billar, espero que pelota sea capaz de soportar el golpe y si le pego en cierto angulo, golpee otras pelotas.
+		-Caso de que nada suceda. Por ejemplo usé mi taco y no golpee nada. Estoy esperando que nada suceda. Esta caso que golpeo pelota pero no va hacia ningun hoyo de la mesa.
+	
+	MITOS
+		-Hacen que mi app no tenga errores. No es cierto porque escrbimos pruebas y pueden fallar.
+		-Las pruebas pueden fallar. Si escribimos pruebas que realmente no evalua lo que debe evaluar, no me garantiza que no tenga errores.
+		-Hace app mas lenta. Es falso. El codigo de testing, no llega a PROD. Es usado antes de construccion. No conseguimos nada serio que no haya sido probado.
+		 No compras movil que no ha sido probado
+		-Hay que probarlo todo. Para esto se habla de cobertura.
+		
+	COBERTURA
+		- Es % que vemos constantemente relacionado al testing.
+		-El coverage nos dice el porcentaje de lineas y ramas que se han evaluado, porcentaje de funciones llamados o probados y que pornetaje de condiciones evaluadas han sicedido.
+		-IF/ELSE: si se evalua if, else o las dos.
+		-Hay que probarlo todo pero sino estamos creando un desarrollo basado en pruebas, hay que probar principalmente la ruta critica de la app.
+		-Despues de crear componente hacer pruebas automaticas de ese componente.
+		-No hay numero automatico de coverage. Puede que el 75% esté y no se probó lo que omportaba que es el punto toracico de la app.
+		-El 100% es ideal pero demora y no llegamos a desarrollar app que e slo que importa.
+		
+
+03/18 - Configuración Vitest 
+	-Abrimos terminal por shell de windows. CMD y vamos a zoneless calculator.
+	-Se hace npm install.
+	-Se trabaja con ultimas versiones estables de Angular.
+	-Esto viene con Vitest. 
+	-Se levanta con ng serve -o y a ver si levanta.
+	-Antes de levantar testing. Abrimos package.json y vemos la version de angular en dependencies > @angular/common. Si dice 21 
+	 o superior podemos usar vitest como el test-runner. Si hay versiones anteriores, se usaba karma/jasmine por defecto.
+	-En devdependencies habria que ver vitest.
+	-La parte del testing es algo de dev que no llega a prod.
+	-En la terminal se haria ng test y ya.
+	-Se ve que hay pruebas que han apsado y que no y te dice la consola en qué fichero de pruebas está el test que pasa/falla.
+	-Ya no se fuerza  poner app.component.ts. Hay gente que lo pone por costumbre.
+	-Se ve que falla la prueba de 'should render title' en app.component.spec.ts. Se comenta y creamos una.
+	-Hay quepponer descripcion de testing en ingles porque no se sabe si repo se pone a mundo exterior y quieren cotribuir con testing.
+	it('should be 4', () => {
+		expect(2 + 2).toBe(4)
+	});
+	
+	-Es casi configuracion cero....
+	-Hay guias como ng update para migrar de una version a otra. Se mira guia de actualizacion con ng update para migrar de una version de angular a otra.
+	-Se prepara migracion de karma a Vitest... En web oficial hay enlace.
+	-karma-jasmine pasó muchos años de forma obsoleta hasta que fue a Vitest y es test-runner genial.
+		
+
+04/18 - Mi primera prueba
+	-Ya hemos hecho primera prueba.
+	-Vitest es que cuando comente s algo, es que se recarga y ejecuta el archivo del que tenia esas pruebas, es decir, el archivo que se ve afectado.
+	-La prueba es que espera que la suma sea 4. No estamos siguiendo AAA. Arreglamos para que sea facil de mantener actualizar y leer.
+	-En vida real, casi nadie escribe comentarios pero es orden que se debe seguir: Preparamos sujeto de pruebas, aplicamos estimulos o aplicamos lo que esperamos que genere rwccion y peude ser que sea algo 
+	 o no suceda nada y ya apsamos a aserciones que esten en conjunto pero puede haber cambios de por medio y luego aserciones.
+	-La parte de actuar sería generar un rdo: num1 + num2.
+	-Eso es click, ngOnInit: lo que se espera que suceda en tipo de estimulo.
+	-Assert es que rdo sea 4.  Se dice en verde lo que esperaba y lo que dio.
+	it('should be 4', () => {
+		// Arrange
+		const num1 = 1;
+		const num2 = 2;
+
+		// Act
+		const result = num1 + num2;
+
+		// Assert
+		expect(result).toBe(4);
+	});
+	
+	-Lo que dice de describer de Appcomponent en el punto de error es porque es nombre de agrupador de pruebas. El describe agrupa las pruebas que tengan que ver con el AppComponent.
+	-Si queremos, podemos tener mas describes y hacemos agrupador. Es para identificar qué fichero tiene las pruebas en comun. Tan pronto encuentra problema, lanza excepcion.
+	-Se va a `poner ejemplo en el Assert que no se debe hacer eso...
+	-La prueba falla porque tratamos la excepcion pero me pone este mensaje:
+	it('should be 4', () => {
+		// Arrange
+		const num1 = 1;
+		const num2 = 2;
+
+		// Act
+		const result = num1 + num2;
+
+		// Assert
+		if (result !== 4) {
+		  throw new Error('El resultado debe de ser 4');
+		}
+		// expect(result).toBe(4);
+	});
+	
+	-Esto es tedios. Hay que dejar el expect comentado.
+	-Ahora si ponemos un segundo expect, no ejecuta el segundo expect. Se queda ahí.
+	it('should be 4', () => {
+		// Arrange
+		const num1 = 1;
+		const num2 = 2;
+
+		// Act
+		const result = num1 + num2;
+
+		// Assert
+		// if (result !== 4) {
+		//   throw new Error('El resultado debe de ser 4');
+		// }
+		expect(result).toBe(4);
+		expect(false).toBe(true);
+	  });
+	  
+	-En app.component.spec.ts todo lo que hay se le llama TestSuite.
+	-Es el suite de pruebas. Es un cojunto de una o mas pruebas. Al menos el fichero de pruebas debe tener uno. Si solo hay un describe, dará error diciendo que no hay ni una prueba.
+	-Debe haber al menos una prueba.
+	-Se peude meter it o test a la hora de montar la prueba. Es lo mismo.
+	-Si paramos el ng test y lo volvemos a ejecutar hay una serie de opciones.
+	-Se puede usar h para mostrar info. Ejecutar las abiertas, las que tienen ciertas expeesiones regulares.... Le das q o a para ejecutar todo.
+	
+
+05/18 - Fixture, compiled y component instance
+	-Se habla de estas tres peizas fundamentales en testing en angular.
+	-Fixed. Que es la instancia del componente y el componente compilado.
+	
+	Fixture
+		-Sabemos que componentes de angular tienen que vivir en navegador web.
+		-El componente se mete en el DOM y el DOm es donde reside el componente: footer, header...
+		-Debe existir dentro de pieza de DOM.
+		-En consola no existe DOM. En consoa no existe. Existe VirtualDOM en otras cosas pero no aplica ahora.
+		-Pero, ocupamos poder montar componente y poder hacer pruebas cuando el componente es montado, cuando se destruye, cuando se hace click...
+		-A la vez, componente puede tener interaccion con otros componentes y es lo que forma parte de este ambiente controlado que es lo que se llama Fixture.
+		-El fixture es ambiente controlado. Es usado en Angular y crea este code automatico.
+		-El beforeEach es lo que se quiere ejecutar antes de cada prueba.
+		-Se tiene un configrueTestingModule. Si lo comento el beforeEach sigue funcionando y prueba apsa.
+		 Es decir, la instancia al componente si que se logra crear. hay veces en las que tenemos componente o fixture y ocupamos inyectar ciertos servicios o hacer ciertas configuraciones 
+		 y no es montar solo el componente.
+		-Lo que es el app o appComponent, se toma de fixture.componentInstance.
+		it('should create the app', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const appComponent = fixture.componentInstance;
+			expect(appComponent).toBeTruthy();
+		});
+		
+		-Esta es la instancia del componente. Se puede ver el appComponent.title.
+		-Es una propiedad de la clase AppComponent. 
+		export class AppComponent {
+		  title = 'zoneless-calculator';
+		  subTitle = 'Hola Mundo';
+
+		  method1() {
+			console.log('Hola desde method1');;
+		  }
+
+		  private method2() {}
+		}
+		
+		-Estos metodos y propeidades se acceden desde appComponent.
+		-method2 no es accesible por ser privado.
+		it('should create the app', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const appComponent = fixture.componentInstance;
+
+			console.log(appComponent.method1());
+
+			expect(appComponent).toBeTruthy();
+		});
+		
+		-Si hubiese peticion a BBDD y grabasemos info, estariamos grabando info. Ene ste caso, ejectaria codigo tal cual esté.
+		-Es importante porque asi queremos que funcione nuestro metodo.
+		-Sino quermeos hacer insercion en BBDD, no comentamos code, sino que hacemos algunos epias
+		-Se simulan cosas para no llegar a BBDD.
+		
+	COMPILED
+		-Hay otro de compiled que es importante tambien. Es el appHTML o componente html. El componente compilado es como el HTMl producto de lo que tengamos 
+		 en ese momento con nujestras propiedades.
+		-Es el fixture.nativeElement.
+		-Si lo dejamos asi, Anglar o Vitest no tiene manera de saber el tipo de componente que estaos creando: peuden ser muchos componentes, un div, etc.
+		-Es por eso que lo deja de tipo any.
+		const compiled = fixture.nativeElement;
+		
+		-Es mejor dejarlo asi: const compiled = fixture.nativeElement as HTMLElement;
+		-Ahora se puede hacer console.log del compiled. Saca dielement pero da error de problema circular...
+		-Es que no se puede renderizar. Dice que hay dependencia ciclica.
+		-Podemos tomar el innerHTML y ahi tengo todo el producto que generó ese componente.
+		it('should create the app', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const appComponent = fixture.componentInstance;
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			// console.log(appComponent.method1());
+			console.log(compiled.innerHTML);
+
+			expect(appComponent).toBeTruthy();
+		});
+		
+		-Se puede buscar router-otulet del HTML y como quecambió.
+		-generó la etiqueta HTML que se abre y se cierra.
+		-Se puede buscar e Buy me a beer.
+		-Esto está bien porque lo que busvamos cuando generamos algun componente listo para PROD buscamos que este compactado y minimizado y eso optimo para transferencia HTML o web.
+		-Si hubiese el anchor tag, podemos poner compiled.querySelector('a');
+		it('should create the app', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const appComponent = fixture.componentInstance;
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			// console.log(appComponent.method1());
+			// console.log(compiled.innerHTML);
+			console.log(compiled.querySelector('a')?.innerHTML);
+
+			expect(appComponent).toBeTruthy();
+		});
+		
+		-Si el componente no se logra montar porque tiene alguna dependencia o no se esta logrando crear, prueba fallaria.
+		-ToBeTruthy significa que tiene que ser valor positivo creado una instancia. Es decir, que no sea valor falso: null, undefined o false. Eso haria que prueba no pase.
+		-A veces accederemos a la instancia de l componente, al compilado o acceso a fixture para poner componente en certo estado...Ya llo veremos con señales.
+		-
+		
+06/18 - Evaluar estructura HTML del componente
+	-Vamos a implementar tres pruebas:
+		1) Nuestro componente del app tiene que asegurarse de renderizar router-outlet. No se va a probar la ruta todavia. Se enseñará donde se use un router. 
+		   Simplemente lo pruebo para probar que se renderiza ese componente. Varias formas.
+		   La instancia de appComponent no me va a servir en este caso porque con appComponent. tengo metodos y propiedades pero no HTMl. Es el compile el que me sirve.
+		   Sino estamos seguros de qué tipo de compoennte es, se pone el HTMLElement y ya.
+		   Se ve que se tiene div y oto div.
+		   Sino sabemos lo que hay que buscar, se hace: console.log(compiled.innerHTML);
+		   Tenemos que asegurar que el router-outlet component esté ahí.
+		   Lo podemos tomar por directiva, html.... Se puede tomar por querySelector. Esto va a buscar la primera aparicion en el HTML que encuentre de esto.
+		   Es el nombre del elemento HTML. Se puede buscar por clase, id...
+		   Es lo mismo que con selectores de CSS. Puede que se encuentr eo que no y le damos a console de esto.
+		   it('should render router-outlet', () =>{
+			const fixture = TestBed.createComponent(AppComponent);
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			// console.log(compiled.innerHTML);
+			const routerOutlet = compiled.querySelector('router-outlet');
+
+			console.log(routerOutlet);
+		  });
+		  
+		  Sino existe dará un valor falsy como null.
+		  Ahora el expect.
+		  it('should render router-outlet', () =>{
+			const fixture = TestBed.createComponent(AppComponent);
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			// console.log(compiled.innerHTML);
+			const routerOutlet = compiled.querySelector('router-outlet');
+			// console.log(routerOutlet);
+			expect(routerOutlet).toBeTruthy();
+		  });
+		  
+		2) Puedo probar que el router-outlet tenga unas clases CSS. Las pruebas no deberían tener dependencias de otras. Tienen que ser independientes.
+		   El querySelectorAll busvcaría todos los divs.
+		   Se puede buscar por innerHTML o outerHTML y se ve en el console.log que saca todo el div con router-outlet.
+		   it('should render router-outlet with css classes', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			const divElement = compiled.querySelector('div');
+			console.log(divElement?.outerHTML);
+		  });
+		  
+		  Va a ser prueba rigida pero bueno.
+		  meto esto.
+		  it('should render router-outlet with css classes', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			const divElement = compiled.querySelector('div');
+			// console.log(divElement?.outerHTML);
+
+			const mostHaveClasses = 'min-w-screen min-h-screen bg-slate-600 flex items-center justify-center px-5 py-5';
+			console.log(divElement?.classList.value);
+			
+			expect(divElement?.classList.value).toBe(mostHaveClasses);
+		  });
+		  
+		  Esto pasa pero crea una prueba fragil. Si se cambian las clases y de sitio o posicion, codigo mismo pero la prueba fallaría....
+		  Que se hace?? Al string se le hace split.
+		  it('should render router-outlet with css classes', () => {
+			const fixture = TestBed.createComponent(AppComponent);
+			const compiled = fixture.nativeElement as HTMLElement;
+
+			const divElement = compiled.querySelector('div');
+			// console.log(divElement?.outerHTML);
+
+			const mostHaveClasses = 'min-w-screen min-h-screen bg-slate-600 flex items-center justify-center px-5 py-5'.split(' ');
+			// console.log(divElement?.classList.value);
+
+			// expect(divElement?.classList.value).toBe(mostHaveClasses);
+			divElement?.classList.forEach( className => {
+			  expect(mostHaveClasses).toContain(className)
+			})
+		  });
+		  
+07/18 - Tarea: Confirmar atributos de un elemento HTML
+	-Se debe renderizar el buy me a beer. El anchor tiene que tener target, classes, title...
+	-Se encamina la prueba y hacemos: fixture, compile, querySelector y buscar anchor tag.
+	-Cuando se tome el elemento inkElement....linkElement.getAttribute y buscamos algo tipo title, href, etc u otro atributo y para eso usamos el toBe del expected...
+	-toBe para hacer evaluacion de que ese link element tenga valor en particular.
+	-Properties: title, href, target.
+	it('should render buy me a beer link', () => {
+		const fixture = TestBed.createComponent(AppComponent);
+		const compiled = fixture.nativeElement as HTMLElement;
+
+		const linkElement = compiled.querySelector('a');
+
+		expect(linkElement).toBeTruthy(); // Sino no merece la pena hacer mas evaluaciones.
+
+		expect(linkElement?.getAttribute('title')).toBe('Buy me a beer');
+		expect(linkElement?.getAttribute('href')).toBe('https://www.buymeacoffee.com/scottwindon');
+		expect(linkElement?.getAttribute('target')).toBe('_blank');
+	});
+	
+
+
+08/18 - Pruebas en servicios con señales	
+	-Se hace pruebas sobre un servicio.
+	-Hay que ver cual es la ruta critica de funcionamiento de la app.
+	-La ruta es que puede ser login, autentica, compra producto y se el entrega. Todo lo que son funcionaldiades externas se pueden hacer en otro momento.
+	 Cuando estemos en punto critico, probar lo importante. Cuando se identifique, probar partes simples y sencillas. Luego ya se hacen otras cosas.
+	 Se peude subir el nivel de cobertura.
+	-Se pasa a parte sencilla que son servicios. Despues de version 18 que podemos usar con inject, se han solventado muchos de los problemas que teniamos.
+	-Tenemos servicios con propiedades y metodos piblicos: resultText es signal, el subResultText es otra señal....
+	-Se tiene funcion con muchas posibilidades. La funcion de calculateResult que en funcion del resultado, o posibilidades, da Rdo.
+	-Lo que se tiene es tomar el servicio, jugar con valore sy esperar rdos.
+	-Se crea un nuevo fichero de pruebas dentro de app > calculator >services: calculator.service.spec.ts
+	-Se empieza con describe. El describe CalculatorService o pieza que queramos probar.
+	-La primera prueba debe ser shuld be created el servicio, que se mote y este disponible y se peuda inicializar proque puede teenr dependencias de otros servicios.
+	-Como parte del procedimiento de creacion. Si se crea angular-cli estará beforeEach por defecto que es parte de ciclo de vida que podemos conectar en pruebas.
+	-Antes el service que gusta tener para poner tipo de dato para el tip de servicio.
+	-Luego se reasigna.
+	-El TestBed es cama de pruebas. Es ambiente controlado en el que se instala dependencias, añadir modulos....para hacer pruebas de este servicio.
+	-El servicio se debe inyectar.
+	-En versiones 18, 19 de Angular, es probable que haya que meter imports: [] en configureTestingModule
+	describe('CalculatorService', () => {
+		let service: CalculatorService;
+		
+		beforeEach(() => {
+			TestBed.configureTestingModule({});
+			service = TestBed.inject(CalculatorService);
+		});
+
+		it('should be created', () => {
+			expect(service).toBeTruthy();
+		});
+	});
+	
+	-Sigo sin ver las pruebas de este servicio. Cancelo ng test y reejecuto.
+	-Asi inicializamos servicios. Este code es comun probar servicios asi. Sino se crea testing con Angular cli.
+	-Sino creas testing con Angular CLI. Se seselecciona todo el code, paleta de comandos, esay snippet > Add Snippet > typescript > test-service-angular.
+	-Hay que cambiar un poco el servicio....
+	-Se deja asi:
+	// @prefix test-service-angular
+	// @description 
+	/* eslint-disable */
+
+	import { TestBed } from '@angular/core/testing';
+	import { ${1:service} } from './calculator.service';
+
+	describe('${1:service}', () => {
+		let service: ${1:service};
+		
+		beforeEach(() => {
+			TestBed.configureTestingModule({});
+			service = TestBed.inject(${1:service});
+		});
+
+		it('should be created', () => {
+			expect(service).toBeTruthy();
+		});
+	});
+	
+	-Vacio el fichero de calculator.service.spec.ts y busco test-service-angular y veo que referencia el snippet.
+	-Se va al gist de todas laspruebas que quiere que desarrollemos en proximas clases.
+	-Buscar gist por repo idem gist.github.....
+	-En Google site:gist.github.... "nombre_fichero_ts.ts"
+
+
+09/18 - Pruebas CalculatorService
+	-Se trabaja con pruebas ahora.
+	-Usualmente la spropiedades por defecto estan al inicio del servicio.
+	-Es ams sencillo de encontrar.
+	-Como es una señal se usa service.resultText();
+	-Se ve el valor de resultText.
+	-Se hace ese expect. Dice que no puede ser cero porque dice que tippo numero no es asignable al tipo...que contenga un string. Es decir, espera string y meto numero...
+	 Hay que meter 0 como string.
+	-Es importante tener consciencia que el tipo hace la diferencia.
+	it('should be created with default values', () => {
+        expect(service.resultText()).toBe('0');
+        expect(service.subResultText()).toBe('0');
+        expect(service.lastOperator()).toBe('+');
+    });
+	
+	-Para la segunda prueba y AAA, hay que ocuparlo. Hay que ocupar estado inciial y comportamiento esperado despues de 1 accion.
+	-Se evalua el rdo esperado despues de pulsar C.
+	-COmo se que funciono no porque puede que fuese 0 ya de antes de pulsar c y no hiciese nada.
+	-Antes de llamar el constructNumber, deberia tener el reusltText un valor difernete.
+	it('should set resultText, subResultText to "0" when C is pressed', () => {
+        service.resultText.set('123');
+        service.subResultText.set('456');
+        service.lastOperator.set('-');
+
+        service.constructNumber('C');
+
+        expect(service.resultText()).toBe('0');
+        expect(service.subResultText()).toBe('0');
+        expect(service.lastOperator()).toBe('+');
+    });
+	
+	-Cuando estamos poniendo el servicio en cierto estado, hay que hacer evaluacion antes de la ultima prueba. Esto es para asegurar que la prueba anterior no afecta a la nueva prueba.
+	-Si pone 12, se esta reinicializando bien servicio con beforeEach. Sino se reinicializa, en ReusltText pone 112.
+	it('should set resultText, subResultText to "0" when C is pressed', () => {
+        service.resultText.set('123');
+        service.subResultText.set('456');
+        service.lastOperator.set('-');
+
+        service.constructNumber('C');
+
+        expect(service.resultText()).toBe('0');
+        expect(service.subResultText()).toBe('0');
+        expect(service.lastOperator()).toBe('+');
+        service.constructNumber('1');
+    });
+
+    it('should update resultText with number input', () => {
+        service.constructNumber('1');
+        service.constructNumber('2');
+        console.log('ResultText', service.resultText());
+    });
+	
+	-Se queda asi:
+	it('should update resultText with number input', () => {
+        service.constructNumber('1');
+        service.constructNumber('2');
+        
+
+        expect(service.resultText()).toBe('12');
+    });
+	
+
+10/18 - Pruebas Calculator Service - Operadores
+	-Pruebas de oepradores que peude que recibamos en nuestro servicio: +, -, *, /.
+	-Si los oepradores estuviesen exportados, export const....Eso no se exporta mejor. Se peude copiar arreglo de lo que tenemos por defecto.
+	-Puedo mandar un + y tenemos parte de oepradores.
+	-En el constructNumber puede que el anterior alor ttuiviese un valor que quiero sobrescribir. Entonces subresulText es el resultText.
+	-Imaginemos que mando un "-". Estamos esperando que lastOeprator ahora menos...
+	-Nuestroe stimulo es que mandamos un "-".
+	-Se mete expect.
+	-Se pueden meter pruebas independientes por cad auno delos oeradores.
+	it('should handle operators correctly', () => {
+        service.resultText.set('12345');
+        service.constructNumber('-');
+
+        expect(service.resultText()).toBe('0');
+        expect(service.lastOperator()).toBe('-');
+
+        service.resultText.set('12');
+        service.constructNumber('*');
+
+        expect(service.resultText()).toBe('0');
+        expect(service.lastOperator()).toBe('*');
+    });
+	
+	-Repetimos la prueba pero con forEach para meter los oepradores.
+	-Con que solo una iteracion lance una excepcion esta ahi y se sale.
+	-Podemos meter otro oeprador en la prueba y fallaría o un caracter.
+	it('should handle operators correctly', () => {
+        const operators = ['+', '-', '*', '/', '÷'];
+
+        operators.forEach((operator) => {
+            service.resultText.set('123');
+            service.constructNumber(operator);
+
+            expect(service.resultText()).toBe('0');
+            expect(service.lastOperator()).toBe(operator);
+        });
+    });
+	
+
+11/18 - Pruebas CalculatorService Resultados
+	-Calculos de calculadora basados en operadores: suma, rest....
+	-Ingresamos los valores como se esperaría en la calculadora.
+	-Para que se detone la suma, hay que mandar el =.
+	it('should calculate result correctly for addition', () => {
+        service.constructNumber('1');
+        service.constructNumber('+');
+        service.constructNumber('2');
+        service.constructNumber('=');
+
+        expect(service.resultText()).toBe('3');
+    });
+
+    it('should calculate result correctly for subtraction', () => {
+        service.constructNumber('5');
+        service.constructNumber('-');
+        service.constructNumber('3');
+        service.constructNumber('=');
+
+        expect(service.resultText()).toBe('2');
+    });
+
+    it('should calculate result correctly for multiplication', () => {
+        service.constructNumber('2');
+        service.constructNumber('*');
+        service.constructNumber('2');
+        service.constructNumber('=');
+
+        expect(service.resultText()).toBe('4');
+    });
+
+    it('should calculate result correctly for division', () => {
+        service.constructNumber('1');
+        service.constructNumber('0');
+        service.constructNumber('/');
+        service.constructNumber('2');
+        service.constructNumber('=');
+
+        expect(service.resultText()).toBe('5');
+    });
+	
+	
+	-El punto decimal debería aparecer una vez y no dos por ejemplo. Es otra prueba.
+	-Si empeiza por 0 es 0,....
+
+
+12/18 - CalculatorService - Operadores especiales
+	-Como se que tengo que probar esto o lo otro? Puede ser complciado al inicio. Al ser una calculadora podems intuir como debe funcionar y las preubas deben asegurar que asi debe funcionar.
+	it('should handle decimal point correctly', () => {
+        service.constructNumber('1');
+        service.constructNumber('2');
+        service.constructNumber('.');
+        service.constructNumber('.');
+        service.constructNumber('5');
+
+        expect(service.resultText()).toBe('12.5');
+        service.constructNumber('.');
+        expect(service.resultText()).toBe('12.5');
+    });
+
+    it('should handle decimal point starting with 0', () => {
+        service.constructNumber('.');
+        service.constructNumber('.');
+
+        expect(service.resultText()).toBe('0.');
+    });
+	
+	-Vamos con el cambio de signo.
+	it('should handle sign change +/-', () => {
+        service.resultText.set('15');
+        service.constructNumber('+/-');
+
+        expect(service.resultText()).toBe('-15');
+
+        service.constructNumber('+/-');
+        expect(service.resultText()).toBe('15');
+    });
+	
+	-El backspace es ir borrando hasta que me quede a cero.
+	it('should handle backspace', () => {
+        service.constructNumber('1');
+        service.constructNumber('2');
+        service.constructNumber('Backspace');
+
+        expect(service.resultText()).toBe('1');
+
+        service.constructNumber('Backspace');
+        expect(service.resultText()).toBe('0');
+    });
+	
+	it('should handle backspace with negative numbers', () => {
+        service.resultText.set('-15');
+
+        service.constructNumber('Backspace');
+        expect(service.resultText()).toBe('-1');
+
+        service.constructNumber('Backspace');
+        expect(service.resultText()).toBe('0');
+    });
+	
+	-Limite de caracteres. se puede llegar a meter funcion de espia para que ese console.log sea llamado.
+	it('should handle max length', () => {
+        for (let i = 0; i < 20; i++) {
+            service.constructNumber('1');
+        }
+
+        expect(service.resultText().length).toBe(10);
+        expect(service.resultText()).toBe('1111111111');
+    });
+	
+	-Va ok pero saca el mensaje 10 veces el mensaje de que nos hemos apsado de caracteres...Max length reached. se peude estar seguro que log fue llamado y peude que detone algun procedimiento. Esos e hace en proxima clase.
+	-Si se llama a algo invalido.
+	
+
+13/18 - Vitest espías - vi spyOn
+	-Asegurarme que el max length reached que haya llamado. Si app muy ruidosa por logs, sería dificil de leer, mantener...
+	-En vida real, no se quiere muchos errores enconsola. Se quieren loogs fisicos en algun servidor.
+	-Depende de lo que queramos estar pendientes de que suceda, asi es la config.
+		Estare scuchando alguna funcion u obejto propio de JS, como el console.log. El log es un metodo dentro del obejto console. O si es funcion de archivo externo.
+	-Aseguramos que console.log sea llamado. Para ello se configura a un espia.
+	-Se pone el espia antes de que se llame antes de lo que se quiere estar pendiente.
+	-vi es una funcion que permite hace muchas cosas.
+	-Se quiere crear un espia que esté pendiente del objeto console. El segundo argumento es cual de los metodos estamos pendiente...
+	-Ahi se mete log.
+	-Se mete ene xpect que tiene que haber sido llamado mi espia.
+	-Se quiere asegruar que las primeras 10 OK y las otras 10 mal.
+	it('should handle max length', () => {
+        const consoleSpy = vi.spyOn(console, 'log');
+
+        for (let i = 0; i < 20; i++) {
+            service.constructNumber('1');
+        }
+
+        expect(service.resultText().length).toBe(10);
+        expect(service.resultText()).toBe('1111111111');
+
+        expect(consoleSpy).toHaveBeenCalled();
+        expect(consoleSpy).toHaveBeenCalledTimes(10);
+    });
+	
+	-Puede que en la consola de testing no se quiera ver ese monton de logs de que "max length reached".
+	-Se peude sustituir la implementacion del soncole.log en el testing, no en la consola en general.
+	consoleSpy.mockImplementation(() => {});
+	
+	-Ojo porque tapo una prueba que no había metido que es la siguiente prueba....
+	it('should handle invalid input', () => {
+        service.resultText.set('15');
+        service.constructNumber('ABC');
+    });
+	
+	-Eso emite un console.log.
+	-Lo que hago es meter esto en el beforeEach...
+	-la diferencia entre resetAllMocks y clearAllMocks es que clear es que igual tienes un mock con valor por defecto 
+	 y se peude restablecer y reset vuelve a poner implementacion oficial que nosotros pusimos. Es decir, el log.
+	beforeEach(() => {
+        TestBed.configureTestingModule({});
+        service = TestBed.inject(CalculatorService);
+
+        vi.resetAllMocks();
+    });
+	
+	-Se updatea esta prueba tambien:
+	it('should handle invalid input', () => {
+        const consoleSpy = vi.spyOn(console, 'log');
+
+        service.resultText.set('15');
+        service.constructNumber('ABC');
+
+        expect(consoleSpy).toHaveBeenCalled();
+    });
+	
+	-Existe esto tambien....
+	expect(consoleSpy).toHaveBeenCalledWith('Invalid input', 'ABC');
+	
+
+14/18 - Pruebas en el CalculatorView
+	-Se va al calculator view. No hace mucho peroe s muy importante. Sino viene el componente calculator, no se muestra o sino tiene esas propeidades, no se ve de esa manera.
+	-Se va a meter el spec.ts en ese directorio.
+	-Se define a ver cómo lucen las pruebas tradicionalmente.
+	-Se define fixture. Se define aqui para no tener que llamarlo en cada una de las pruebas.
+	-Angular con el CLI ya crea el fcihero de pruebas con el beforeEach de esta forma.
+	-Asi, permite reescribir ciertos comportamientos. Es mejor tenrlo y no ocuparlo que ocuparlo y no tenerlo.
+	-El compile puede depender de la prueba que queiro hacer. Por ahora, asi se deja.
+	-Añadimos el fixture.detectChanges(); es cosa que añade Angular CLI. Improtante porque si tenemos InputValue en los componentes,
+	 esto se asgura de que tenga valores por defecto y demás.
+	-Luego el it('should create....
+	import { ComponentFixture, TestBed } from '@angular/core/testing';
+	import CalculatorViewComponent from './calculator-view.component';
+
+
+	describe('CalculatorViewComponent', () => {
+
+		let component: CalculatorViewComponent ;
+		let fixture: ComponentFixture<CalculatorViewComponent>;
+
+		beforeEach(() => {
+			TestBed.configureTestingModule({
+				imports: [CalculatorViewComponent],
+			});
+
+			fixture = TestBed.createComponent(CalculatorViewComponent);
+			component = fixture.componentInstance;
+		});
+
+		it('should create', () => {
+			expect(component).toBeTruthy();
+		})
+	});
+	
+	-Con esto se copia todo y se crea otro easy snipet.
+	
+
+15/18 - Simular importación de componentes
+	-Que sucede con el fixture, el component etc?
+	-Se añade prueba. Tenemos div y calculadora.
+	-se mete outerHTML. Todo eso es la estructura de la calculadora...
+	-Con innerHTML no tengo mejor resultado.
+	-Esto esta renderizando el componente de la calculadora.
+	-Esta prueba apsa OK:
+	it('should render the calculator component', () => {
+        const compiled = fixture.nativeElement as HTMLElement;
+        // console.log(compiled.innerHTML);
+        expect(compiled.querySelector('calculator')).toBeTruthy();
+    });
+	
+	-Si vems HTML, el problema real es que estamos renderizando calculator component y puede teenr a su evz otras depednecnias, otra inyeccion o perparacion o configuraciones....
+	-Me quiero asegurar solo de la existencia de ese componente. Pued asegurarme tambien de pasarle unos argumentos. No hay que renderizar lo interno de ese componente (asegruarme vaya no es necesario).
+	-Seguro que otro servicio tenga que ser improtado o haya dependencias de algun componente.
+	-Asi esto se consigue creando compponente que remplace Calculadora en la parte delas pruebas. Es decir, un componene ficticio. Es decir, los mocks. Son piezas ficitcias.
+	-Lo meto en el fichero de pruebas.
+	@Component({
+		selector: 'calculator',
+		template: `<div>MockCalculator</div>`,
+	})
+	class MockCalculatorComponent {}
+	
+	-Quiero que se renderice este mock MockCalculatorComponent.
+	-Ese cambio de escritura se hace en beforeEach.
+	-Esyto se puede usar cuando componente requeira muchas configuraciones. Es probar componentes de forma atomica, no pruebas de integracion.
+	-Que calculadora envuelve todas esas clase....
+	it('should contain the specific CSS classes in the wrapper div', () => {
+        const compiled = fixture.nativeElement as HTMLElement;
+        const divElement = compiled.querySelector('div');
+
+        const expectedClasses = 'w-full mx-auto rounded-xl bg-gray-100 shadow-xl text-gray-800 relative overflow-hidden'.split(' ');
+
+        expectedClasses.forEach(className => {
+            expect(divElement?.classList).toContain(className)
+        })
+    });
+	
+
+
+16/18 - Cobertura de pruebas
+	-Cuanto esta probado??
+	-Se mete ng test --coverage
+	-Error: 
+		The following packages are required but were not found:
+			- @vitest/coverage-v8
+	-Se ejecuta: npm install -D --save-exact @vitest/coverage-v8@4.0.13 --no-audit --no-fund
+	-Luego ng test --coverage
+	
+	-Ha ahbido unos ajustes de libreria con Codex por el medio pero vamos, que saco por fin la tabla de coverage.
+	-Se abre carpeta de proyecto y aparece cobertura, zoneless-calculator, index.html. Ese es el reporte de la cobertura.
+	
+	-Se ve en AppComponent que en method1 no hemos apsado.
+	-Idem que no paso por method2. Puede ser method1 que llama a method2 etc...
+	-Se recomienda arriba del 70% pero ruta critica lo mejor.
+	-Indice de cobertura no está en seguimiento de git.
+	-Se mee script de cobertura en package.json.
+	"scripts": {
+		"ng": "ng",
+		"start": "ng serve",
+		"build": "ng build",
+		"watch": "ng build --watch --configuration development",
+		"test": "ng test",
+		"test:coverage": "ng test --coverage"
+	  },
+	  
+
+17/18 - CalculatorButton - HostElement
+	-Se va a probar calculator-button
+	-Tenemos host-bindings que son propiedades que van asociadas al HTML.
+	-Se tiene ar de señales, inputs que vienen de fuera. Ninguna es obligatoria.
+	-Se tiene onClick que es evento....
+	-HTML tiene proyecccion de contenido que lo hace más complejo.
+	-Este ng-content, depende de lo que el mundo exterior decida mandarle. Si tengo bototn, tiene que ir dentro de ng-content.
+	-Como hagoe sas pruebas? Puede verse complicado sii trabajamos con componente de ese noivel.
+	-Luego no parece tan complicado. Se crea el spec.
+	-Se mete el cuerpo con el snipet.
+	-Veamos si funciona. Con lo basico se ve que se peuden montar el componente.
+	-En el html hay boton cn dos eventos. Es lo unico que se renderiza en consola.  Esto lo hace antes de que anglar venga y le imponga sus host clases.
+	-Esas clases de CSS, se añaden cuando componente se monta.
+	-Se tiene gist con pruebas sobre este boton.
+	-No lo encuentro, a mano con el video...
+	-Propiedad que recibimos en nuestro componente que me indica cuál clase poner.
+	-Sino aparece 2/4 es que es 1/4.
+	-Se hace cambio fisico en un input. Antes del nativeElement hay que detectar cambios.
+	-El HostBinding añade la clase isCommand si el input isCommand is true.
+	describe('CalculatorButtonComponent', () => {
+
+		let component: CalculatorButtonComponent ;
+		let fixture: ComponentFixture<CalculatorButtonComponent>;
+
+		beforeEach(() => {
+			TestBed.configureTestingModule({
+				imports: [CalculatorButtonComponent],
+			});
+
+			fixture = TestBed.createComponent(CalculatorButtonComponent);
+			component = fixture.componentInstance;
+			fixture.detectChanges();
+		});
+
+		it('should create', () => {
+			const compiled = fixture.nativeElement as HTMLElement;
+			console.log(compiled.innerHTML);
+			expect(component).toBeTruthy();
+		});
+
+		it('should apply w-1/4 double size is false', () => {
+			const htmlElement = fixture.nativeElement as HTMLElement;
+			const hostCss = htmlElement.classList.value;
+
+			expect(hostCss).toContain('w-1/4');
+		});
+
+		it('should apply w-2/4 double size is true', () => {
+			fixture.componentRef.setInput('isDoubleSize', true);
+			fixture.detectChanges();
+
+			const htmlElement = fixture.nativeElement as HTMLElement;
+			const hostCss = htmlElement.classList.value;
+
+			expect(hostCss).toContain('w-2/4');
+		});
+
+		it('should apply is-command class when isCommand is true', () => {
+			fixture.componentRef.setInput('isCommand', true);
+			fixture.detectChanges();
+
+			const htmlElement = fixture.nativeElement as HTMLElement;
+			const hostCss = htmlElement.classList.value;
+
+			expect(hostCss).toContain('is-command');
+		});
+
+	});
+	
+
+18/18 - Emitir eventos
+	-Se trabaja con emision de eventos.
+	-Boton se puede probar de varias formas. Se puede mediante instancias del componente disparar evento handleClick(). Si se amarra a un boton o houseOver, se va a preferir hacer la simulacion 
+	 de click en el boton. Fisicamente hacer click en el boton, porque la instancia no significa de que el boton tiene ese metodo asociado. Lo que se quiere hacer es pulsar el boton fisicamente de alguna forma
+	 para que detoine el handleClick. Todo ese flujo que vemos termina en 2 posibles panoramas:
+		1) Que no haya un nativeElement asociado. No deberia suceder. podemos revisar si sucede y termina emitiendo el valor del contenido proyectado.
+		   No hemos visto cómo hacer la emision del contenido proyectado. No hace falta porque tomamos el nativeElementInnerText. Es lo que tenemos que emitir.
+		   Se simula facil. Luego meter trim de la info. 
+	
+	-Se trabaja con un spyOn.
+	-Onclick es una instancia del componente y puedo estar pendiente de loo que pasa en esa property Al estar espiando, quiero estar pendiente del emit. Con espia puedo ver cuandoe s emtidoio, con que valroes
+	-Se simula click y se hace referencia al boton.
+	-Cuando haga click en el boton intenta tomar el innerText.
+	it('should apply is-command class when isCommand is true', () => {
+        fixture.componentRef.setInput('isCommand', true);
+        fixture.detectChanges();
+
+        const htmlElement = fixture.nativeElement as HTMLElement;
+        const hostCss = htmlElement.classList.value;
+
+        expect(hostCss).toContain('is-command');
+    });
+    
+    it('should emit onClick when handleClick is called', () => {
+        const spy = vi.spyOn(component.onClick, 'emit');
+
+        const buttonElement = (fixture.nativeElement as HTMLElement).querySelector('button');
+
+        buttonElement!.innerText = ' 9 ';
+
+        buttonElement!.click()
+
+        expect(buttonElement).toBeTruthy();
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith('9');
+    });
+	
+		
+	
+	
+	
+			
+		  
+		  
+		  
+		   
